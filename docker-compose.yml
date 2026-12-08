@@ -352,7 +352,7 @@ services:
 
   nmap-scanner:
     container_name: NmapScanner
-    image: ghcr.io/rberbato/nmap-scanner:latest
+    image: ghcr.io/rberbatovci/nmap-scanner:latest
     depends_on:
       kafka:
         condition: service_healthy
@@ -364,7 +364,7 @@ services:
 
   icmp-producer:
     container_name: ICMPProducer
-    image: ghcr.io/rberbato/icmp-producer:latest
+    image: ghcr.io/rberbatovci/icmp-producer:latest
     env_file:
       - .env 
     depends_on:
@@ -381,7 +381,7 @@ services:
 
   icmp-consumer:
     container_name: ICMPConsumer
-    image: ghcr.io/rberbato/icmp-consumer:latest 
+    image: ghcr.io/rberbatovci/icmp-consumer:latest 
     env_file:
       - .env
     depends_on:
@@ -396,7 +396,7 @@ services:
 
   syslog-producer:
     container_name: SyslogProducer
-    image: ghcr.io/rberbato/cisco-syslog-producer:latest
+    image: ghcr.io/rberbatovci/cisco-syslog-producer:latest
     environment:
       SYSLOG_PORT: ${SYSLOG_PORT:-1160}
       KAFKA_BROKERS: kafka:9092
@@ -419,7 +419,7 @@ services:
 
   syslog-consumer:
     container_name: SyslogConsumer
-    image: ghcr.io/rberbato/syslog-consumer:latest
+    image: ghcr.io/rberbatovci/syslog-consumer:latest
     env_file:
       - .env
     depends_on:
@@ -435,7 +435,7 @@ services:
 
   syslog-signals:
     container_name: SyslogSignals
-    image: ghcr.io/rberbato/syslog-signals:latest
+    image: ghcr.io/rberbatovci/syslog-signals:latest
     env_file:
       - .env
     depends_on:
@@ -455,7 +455,7 @@ services:
 
   trap-signals:
     container_name: TrapSignals
-    image: ghcr.io/rberbato/trap-signals:latest
+    image: ghcr.io/rberbatovci/trap-signals:latest
     env_file:
       - .env
     depends_on:
@@ -475,7 +475,7 @@ services:
 
   trap-producer:
     container_name: TrapProducer
-    image: ghcr.io/rberbato/trap-producer:latest
+    image: ghcr.io/rberbatovci/trap-producer:latest
     environment:
       SNMP_AUTH_PASS: ${SNMP_AUTH_PASS}
       SNMP_PRIV_PASS: ${SNMP_PRIV_PASS}
@@ -498,7 +498,7 @@ services:
 
   trap-consumer:
     container_name: TrapConsumer
-    image: ghcr.io/rberbato/trap-consumer:latest
+    image: ghcr.io/rberbatovci/trap-consumer:latest
     env_file:
       - .env
     depends_on:
@@ -514,7 +514,7 @@ services:
 
   netflow-producer:
     container_name: NetflowProducer
-    image: ghcr.io/rberbato/netflow-producer:latest
+    image: ghcr.io/rberbatovci/netflow-producer:latest
     ports:
       - "1162:1162/udp"
     env_file:
@@ -529,7 +529,7 @@ services:
 
   netflow-consumer:
     container_name: NetflowConsumer
-    image: ghcr.io/rberbato/netflow-consumer:latest
+    image: ghcr.io/rberbatovci/netflow-consumer:latest
     depends_on:
       kafka:
         condition: service_healthy
@@ -557,7 +557,7 @@ services:
 
   topology-producer:
     container_name: TopologyProducer
-    image: ghcr.io/rberbato/topology-producer:latest
+    image: ghcr.io/rberbatovci/topology-producer:latest
     environment:
       - KAFKA_BROKER=kafka:9092
       - KAFKA_TOPIC=topology-topic
@@ -572,7 +572,7 @@ services:
 
   topology-consumer:
     container_name: TopologyConsumer
-    image: ghcr.io/rberbato/topology-consumer:latest
+    image: ghcr.io/rberbatovci/topology-consumer:latest
     environment:
       KAFKA_BROKER: kafka:9092
       KAFKA_TOPIC: topology-topic
@@ -591,7 +591,7 @@ services:
       
   cisco-nxos-telemetry-collector:
     container_name: Cisco-NXOS-TelemetryCollector
-    image: ghcr.io/rberbato/cisco-nxos-telemetry-collector:latest
+    image: ghcr.io/rberbatovci/cisco-nxos-telemetry-collector:latest
     environment:
       - KAFKA_BROKER=kafka:9092
       - KAFKA_TOPIC=telemetry-topic
@@ -611,7 +611,7 @@ services:
 
   cisco-iosxe-telemetry-producer:
     container_name: Cisco-IOSXE-TelemetryProducer
-    image: ghcr.io/rberbato/cisco-iosxe-telemetry-producer:latest
+    image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-producer:latest
     environment:
       - KAFKA_BROKER=kafka:9092
       - KAFKA_TOPIC=telemetry-topic
@@ -629,7 +629,7 @@ services:
 
   junos-telemetry-producer:
     container_name: Junos-TelemetryProducer
-    image: ghcr.io/rberbato/junos-telemetry-producer:latest
+    image: ghcr.io/rberbatovci/junos-telemetry-producer:latest
     environment:
       - KAFKA_BROKER=kafka:9092
       - JUNOS_TELEMETRY_PORT=:1166
@@ -648,7 +648,7 @@ services:
 
   cisco-iosxe-cpu-util-stats:
     container_name: Cisco-IOSXE-CPUUtilStatistics
-    image: ghcr.io/rberbato/cisco-iosxe-telemetry-cpu-util-stats:latest
+    image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-cpu-util-stats:latest
     depends_on:
       kafka:
         condition: service_healthy
@@ -664,7 +664,7 @@ services:
 
   cisco-iosxe-memory-statistics:
     container_name: Cisco-IOSXE-MemoryStatistics
-    image: ghcr.io/rberbato/cisco-iosxe-telemetry-memory-stats:latest
+    image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-memory-stats:latest
     depends_on:
       kafka:
         condition: service_healthy
@@ -678,7 +678,7 @@ services:
       
   cisco-iosxe-interface-oper-status:
     container_name: Cisco-IOSXE-InterfaceOperStatus
-    image: ghcr.io/rberbato/cisco-iosxe-telemetry-interface-oper-status:latest
+    image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-interface-oper-status:latest
     depends_on:
       kafka:
         condition: service_healthy
@@ -692,7 +692,7 @@ services:
 
   cisco-iosxe-interface-statistics:
     container_name: Cisco-IOSXE-InterfaceStatistics
-    image: ghcr.io/rberbato/cisco-iosxe-telemetry-interface-stats:latest
+    image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-interface-stats:latest
     depends_on:
       kafka:
         condition: service_healthy
@@ -706,7 +706,7 @@ services:
 
   cisco-iosxe-ip-arp-table:
     container_name: Cisco-IOSXE-IPARPTable
-    image: ghcr.io/rberbato/cisco-iosxe-telemetry-ip-arp-table:latest
+    image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-ip-arp-table:latest
     depends_on:
       kafka:
         condition: service_healthy
@@ -720,7 +720,7 @@ services:
 
   cisco-iosxe-ip-route-table:
     container_name: Cisco-IOSXE-IPRouteTable
-    image: ghcr.io/rberbato/cisco-iosxe-telemetry-ip-route-table:latest
+    image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-ip-route-table:latest
     depends_on:
       kafka:
         condition: service_healthy
@@ -734,7 +734,7 @@ services:
 
   windows-sysmon-producer:
     container_name: Windows-Sysmon-Producer
-    image: ghcr.io/rberbato/windows-sysmon-producer:latest
+    image: ghcr.io/rberbatovci/windows-sysmon-producer:latest
     depends_on:
       kafka:
         condition: service_healthy
@@ -760,7 +760,7 @@ services:
 
   sysmon-network-consumer:
     container_name: Sysmon-Network-Consumer
-    image: ghcr.io/rberbato/windows-sysmon-consumer:latest
+    image: ghcr.io/rberbatovci/windows-sysmon-consumer:latest
     depends_on:
       kafka:
         condition: service_healthy
