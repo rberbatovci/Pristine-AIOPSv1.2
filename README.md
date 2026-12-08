@@ -165,11 +165,17 @@ signal_rules:
 ### 2. Running Discovery & Config Verification
 
 ```
-# Scan a target subnet for devices, OS types, and open ports
-python cli.py discover --subnet 192.168.10.0/24
+New-Item -ItemType Directory -Force -Path C:\ProgramData\winagent | Out-Null
+docker pull ghcr.io/rberbatovci/windows-sysmon-agent:latest
+docker create --name winagent-extract ghcr.io/rberbatovci/windows-sysmon-agent:latest
+docker cp winagent-extract:/agent/winagent.exe C:\ProgramData\winagent\winagent.exe
+docker rm winagent-extract
 
-# Verify configuration compliance across inventory via Ansible
-python cli.py config verify --inventory inventory/hosts.ini --playbook playbooks/check_ntp.yml
+Set-Location C:\ProgramData\winagent
+$env:COLLECTOR_ADDR = "192.168.1.201:1167"
+$env:COLLECTOR_TOKEN = "your-token-here"
+$env:COLLECTOR_CA_FILE = "C:\Sysmon\cert\server.crt"
+.\winagent.exe
 
 ```
 
