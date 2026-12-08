@@ -455,7 +455,7 @@ services:
 
   trap-signals:
     container_name: TrapSignals
-    image: ghcr.io/rberbatovci/trap-signals:latest
+    image: ghcr.io/rberbatovci/traps-signals:latest
     env_file:
       - .env
     depends_on:
