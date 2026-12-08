@@ -396,7 +396,7 @@ services:
 
   syslog-producer:
     container_name: SyslogProducer
-    image: ghcr.io/rberbatovci/cisco-syslog-producer:latest
+    image: ghcr.io/rberbatovci/syslog-producer:latest
     environment:
       SYSLOG_PORT: ${SYSLOG_PORT:-1160}
       KAFKA_BROKERS: kafka:9092
