@@ -1,4 +1,4 @@
-# 🌐 NetPulse: Unified Network Monitoring & Observability Platform
+# 🌐 Pristine-AIOPS: Unified Network Monitoring & Observability Platform
 
 **NetPulse** is a full-stack network monitoring, automation, and deep-observability platform designed for hybrid infrastructures. It seamlessly bridges the gap between network hardware (**Cisco**, **Juniper**) and endpoints (**Windows PCs**), combining active discovery, configuration management, real-time telemetry, flow analysis, and stateful alerting into a single unified engine.
 
