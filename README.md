@@ -195,6 +195,10 @@ $env:COLLECTOR_CA_FILE = "C:\Sysmon\cert\server.crt"
 
 * \[x\] BGP-LS topology mapping & gRPC telemetry streaming
 
+* \[ \] 802.1x Authentication 
+
+* \[ \] AI dashboard to classify and correlate signals
+
 * \[ \] Web-based interactive topology visualizer & dashboard UI
 
 * \[ \] Webhook integrations (Slack, Microsoft Teams, PagerDuty)
