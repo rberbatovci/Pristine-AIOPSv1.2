@@ -1,18 +1,20 @@
 # 🌐 Pristine-AIOPS: Network Monitoring & Observability Platform
 
-**NetPulse** is a full-stack network monitoring, automation, and deep-observability platform designed for hybrid infrastructures. It seamlessly bridges the gap between network hardware (**Cisco**, **Juniper**) and endpoints (**Windows PCs**), combining active discovery, configuration management, real-time telemetry, flow analysis, and stateful alerting into a single unified engine.
+**Pristine-AIOPS** is a full-stack network monitoring, automation, and deep-observability platform designed for hybrid infrastructures. It seamlessly bridges the gap between network hardware (**Cisco**, **Juniper**) and endpoints (**Windows PCs**), combining active discovery, configuration management, real-time telemetry, flow analysis, and stateful alerting into a single unified engine.
 
 ## ✨ Key Features
 
-### 🔍 Active Network Discovery
+### 🔍 Network Discovery
 
 * **Automated Scanning:** Leverages **Nmap** to sweep subnets, identify live hosts, perform OS fingerprinting, and enumerate open ports/services across Windows workstations, Cisco IOS/IOS-XE/NX-OS, and Juniper Junos devices.
 
-### ⚙️ Configuration Management & Drift Detection
+### ⚙️ Device Configuration Management
 
 * **Ansible Integration:** Automates day-to-day device provisioning and configuration pushes across multi-vendor environments.
 
 * **Configuration Verification:** Validates whether intended configuration states exist on target devices to detect and remediate configuration drift.
+
+* ** Configuration Backup: ** 
 
 ### 📡 Streaming Telemetry & Host Metrics
 
