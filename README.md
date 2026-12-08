@@ -162,9 +162,9 @@ signal_rules:
 
 ```
 
-### 2. Running Discovery & Config Verification
+### 2. Running Sysmon Agent on Windows PC
 
-Start docker on your Windows, pull Windows Sysmon Agent and run it:
+Start docker on your Windows, pull Windows Sysmon Agent, set your variables and cert and run:
 
 ```
 New-Item -ItemType Directory -Force -Path C:\ProgramData\winagent | Out-Null
