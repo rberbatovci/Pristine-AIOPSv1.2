@@ -1,1 +1,208 @@
-# Pristine-AIOPSv1.2
+# 🌐 NetPulse: Unified Network Monitoring & Observability Platform
+
+**NetPulse** is a full-stack network monitoring, automation, and deep-observability platform designed for hybrid infrastructures. It seamlessly bridges the gap between network hardware (**Cisco**, **Juniper**) and endpoints (**Windows PCs**), combining active discovery, configuration management, real-time telemetry, flow analysis, and stateful alerting into a single unified engine.
+
+## ✨ Key Features
+
+### 🔍 Active Network Discovery
+
+* **Automated Scanning:** Leverages **Nmap** to sweep subnets, identify live hosts, perform OS fingerprinting, and enumerate open ports/services across Windows workstations, Cisco IOS/IOS-XE/NX-OS, and Juniper Junos devices.
+
+### ⚙️ Configuration Management & Drift Detection
+
+* **Ansible Integration:** Automates day-to-day device provisioning and configuration pushes across multi-vendor environments.
+
+* **Configuration Verification:** Validates whether intended configuration states exist on target devices to detect and remediate configuration drift.
+
+### 📡 Streaming Telemetry & Host Metrics
+
+* **Model-Driven gRPC Telemetry:** Subscribes to high-frequency streaming telemetry from Cisco and Juniper devices for real-time visibility into:
+
+  * CPU & Memory Utilization
+
+  * Interface Statistics (throughput, errors, drops)
+
+  * IP ARP Tables
+
+  * IP Routing Tables
+
+* **Windows Endpoint Visibility:** Ingests **Sysmon** events to track process creation, termination, and active TCP/IP network connections on Windows PCs.
+
+### 🗺️ Dynamic Topology Mapping
+
+* **BGP-LS (Link-State):** Consumes BGP Link-State updates to dynamically construct and maintain an accurate, real-time Layer 3 network topology map.
+
+### 🌊 Traffic & Flow Analytics
+
+* **NetFlow & sFlow Collector:** Captures, parses, and aggregates IP traffic flows from routers and switches to identify top talkers, bandwidth bottlenecks, and anomalous traffic patterns.
+
+### 🚨 Event Ingestion & Stateful Alerting Engine
+
+* **Syslog & SNMP Traps:** Centralized collector for unstructured Syslogs and structured SNMP traps.
+
+* **Custom Tagging Engine:** Define granular **Regex tags** (for Syslog payloads) and **SNMP Trap tags** to categorize and enrich incoming events automatically.
+
+* **Stateful Signal Rules:** Build correlation rules based on event tags to generate actionable, stateful **Signals** (alerts) per device, reducing alert fatigue and tracking issue lifecycles (e.g., *Triggered*, *Acknowledged*, *Resolved*).
+
+## 🏗️ Architecture Overview
+
+```
++-----------------------------------------------------------------------------------+
+|                                  NetPulse Core                                    |
+|                                                                                   |
+|  +-----------------+   +-------------------+   +-------------------------------+  |
+|  | Discovery Engine|   | Config Automation |   |   Stateful Signal Engine      |  |
+|  |     (Nmap)      |   |     (Ansible)     |   | (Regex/Trap Tags -> Signals)  |  |
+|  +--------+--------+   +---------+---------+   +---------------+---------------+  |
+|           |                      |                             ^                  |
+|           v                      v                             |                  |
+|  +-----------------------------------------------------------------------------+  |
+|  |                         Unified Ingestion & Data Pipeline                   |  |
+|  +----+------------------+--------------------+------------------+-------------+  |
+|       ^                  ^                    ^                  ^                |
++-------|------------------|--------------------|------------------|----------------+
+        |                  |                    |                  |
+  [gRPC Telemetry]   [BGP-LS Updates]   [Syslog / SNMP]   [NetFlow / sFlow / Sysmon]
+        |                  |                    |                  |
++-------+------------------+--------------------+--+    +----------+----------------+
+|          Cisco & Juniper Network Devices         |    |        Windows PCs        |
+| (CPU, Mem, Intf, ARP, Routes, Flows, Traps, Logs)|    | (Sysmon Processes & TCP)  |
++--------------------------------------------------+    +---------------------------+
+
+```
+
+## 🛠️ Tech Stack & Protocols
+
+| Domain | Technologies / Protocols | 
+| ----- | ----- | 
+| **Supported Targets** | Cisco (IOS, IOS-XE, NX-OS), Juniper (Junos), Microsoft Windows | 
+| **Discovery & Config** | Nmap, Ansible | 
+| **Telemetry & Routing** | gRPC (Dial-In / Dial-Out), BGP-LS (Link-State) | 
+| **Flow & Endpoint Logs** | NetFlow (v5/v9/IPFIX), sFlow, Windows Sysmon | 
+| **Event & Alerting** | Syslog (RFC 3164/5424), SNMP Traps (v1/v2c/v3), Regex Engine | 
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+* **OS:** Linux (Ubuntu 22.04+ / RHEL 9+ recommended)
+
+* **Python:** 3.9 or higher
+
+* **System Packages:** `nmap`, `ansible`
+
+* **Network Access:** Ensure firewall rules permit inbound traffic on your configured collector ports (e.g., UDP `514` for Syslog, UDP `162` for SNMP Traps, UDP `2055`/`6343` for NetFlow/sFlow, TCP `50051` for gRPC, and TCP `179` for BGP-LS).
+
+### Installation
+
+1. **Clone the repository:**
+
+   ```
+   git clone https://github.com/yourusername/your-repo-name.git
+   cd your-repo-name
+   
+   ```
+
+2. **Create and activate a virtual environment:**
+
+   ```
+   python3 -m venv venv
+   source venv/bin/activate
+   
+   ```
+
+3. **Install dependencies:**
+
+   ```
+   pip install -r requirements.txt
+   
+   ```
+
+4. **Configure the application:**
+   Copy the example configuration file and update it with your network subnets, collector ports, and device credentials:
+
+   ```
+   cp config.example.yaml config.yaml
+   nano config.yaml
+   
+   ```
+
+5. **Run the platform:**
+
+   ```
+   python main.py
+   
+   ```
+
+## 📖 Usage Examples
+
+### 1. Defining Custom Event Tags & Stateful Signal Rules
+
+Configure regex patterns and SNMP OID mappings to tag incoming events and trigger stateful device signals:
+
+```
+# Example: rules.yaml
+tags:
+  - name: "BGP_PEER_DOWN"
+    type: "syslog_regex"
+    pattern: "%BGP-5-ADJCHANGE: neighbor (?P<peer_ip>\\d+\\.\\d+\\.\\d+\\.\\d+) Down"
+
+  - name: "LINK_DOWN_TRAP"
+    type: "snmp_trap"
+    oid: "1.3.6.1.6.3.1.1.5.3" # linkDown
+
+signal_rules:
+  - name: "Critical BGP Session Loss"
+    match_tag: "BGP_PEER_DOWN"
+    severity: "CRITICAL"
+    stateful: true
+    clear_on_tag: "BGP_PEER_UP"
+
+```
+
+### 2. Running Discovery & Config Verification
+
+```
+# Scan a target subnet for devices, OS types, and open ports
+python cli.py discover --subnet 192.168.10.0/24
+
+# Verify configuration compliance across inventory via Ansible
+python cli.py config verify --inventory inventory/hosts.ini --playbook playbooks/check_ntp.yml
+
+```
+
+## 🗺️ Roadmap
+
+* \[x\] Nmap subnet, OS, and port discovery
+
+* \[x\] Ansible configuration push and existence verification
+
+* \[x\] Syslog & SNMP trap ingestion with Regex/Trap tagging
+
+* \[x\] Stateful per-device signal generation engine
+
+* \[x\] NetFlow, sFlow, and Windows Sysmon collectors
+
+* \[x\] BGP-LS topology mapping & gRPC telemetry streaming
+
+* \[ \] Web-based interactive topology visualizer & dashboard UI
+
+* \[ \] Webhook integrations (Slack, Microsoft Teams, PagerDuty)
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/yourusername/your-repo-name/issues).
+
+1. Fork the Project
+
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+
+5. Open a Pull Request
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
