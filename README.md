@@ -164,6 +164,8 @@ signal_rules:
 
 ### 2. Running Discovery & Config Verification
 
+Start docker on your Windows, pull Windows Sysmon Agent and run it:
+
 ```
 New-Item -ItemType Directory -Force -Path C:\ProgramData\winagent | Out-Null
 docker pull ghcr.io/rberbatovci/windows-sysmon-agent:latest
