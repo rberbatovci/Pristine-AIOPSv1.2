@@ -185,15 +185,19 @@ $env:COLLECTOR_CA_FILE = "C:\Sysmon\cert\server.crt"
 
 * \[x\] Nmap subnet, OS, and port discovery
 
-* \[x\] Ansible configuration push and existence verification
+* \[x\] Ansible configuration push and testing and backups
 
-* \[x\] Syslog & SNMP trap ingestion with Regex/Trap tagging
+* \[x\] Stateful signal ingestions on Syslogs, SNMP Traps and Telemetry
 
-* \[x\] Stateful per-device signal generation engine
+* \[x\] Syslog ingestion with RegEx tagging
 
-* \[x\] NetFlow, sFlow, and Windows Sysmon collectors
+* \[x\] SNMP Trap ingestion with SnmpTrapOid tagging
+
+* \[x\] NetFlow, sFlow for traffic
 
 * \[x\] BGP-LS topology mapping & gRPC telemetry streaming
+
+*  \[x\] gRPC telemetry streaming
 
 * \[ \] 802.1x Authentication 
 
