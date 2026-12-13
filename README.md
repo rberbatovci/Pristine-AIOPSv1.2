@@ -183,11 +183,11 @@ $env:COLLECTOR_CA_FILE = "C:\Sysmon\cert\server.crt"
 
 ## 🗺️ Roadmap
 
-* \[x\] Nmap subnet, OS, and port discovery
+* \[x\] Nmap subnet, Operating Systems and UDP/TCP port discovery
 
-* \[x\] Ansible configuration push and testing and backups
+* \[x\] Ansible to push, test and backup configuration.
 
-* \[x\] Stateful signal ingestions on Syslogs, SNMP Traps and Telemetry
+* \[x\] Stateful signal detection on Syslogs, SNMP Traps and Telemetry
 
 * \[x\] Syslog ingestion with RegEx tagging
 
