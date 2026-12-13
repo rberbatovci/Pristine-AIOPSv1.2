@@ -197,7 +197,9 @@ $env:COLLECTOR_CA_FILE = "C:\Sysmon\cert\server.crt"
 
 * \[x\] BGP-LS topology mapping & gRPC telemetry streaming
 
-*  \[x\] gRPC telemetry streaming
+* \[x\] gRPC telemetry streaming
+
+* \[x\] Sysmon events to detect processes, udp/tcp connections and dns on Windows
 
 * \[ \] 802.1x Authentication 
 
