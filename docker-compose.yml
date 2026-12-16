@@ -61,6 +61,7 @@ services:
         condition: service_healthy
     env_file:
       - .env
+    pull_policy: always
     environment:
       ANSIBLE_CONFIG: /app/app/ansible/ansible.cfg
       CONFIG_STORAGE_URL: http://config-storage:8100
@@ -99,6 +100,7 @@ services:
       - opensearch-node1
     networks:
       - aiops
+    pull_policy: always
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.frontend.rule=Host(`app.pristine-aiops.local`)"
