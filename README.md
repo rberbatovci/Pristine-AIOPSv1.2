@@ -115,6 +115,16 @@
    
    ```
 
+1. **Generate Backend RSA key**
+
+   ```
+   sed -i '308s|./data:/data|./data/redis:/data|' docker-compose.yml
+   sudo mkdir -p /data/redis
+   sudo chown -R 999:999 /data/redis
+   sudo chmod 775 /data/redis
+   
+   ```
+
 
 ## 📖 Usage Examples
 
