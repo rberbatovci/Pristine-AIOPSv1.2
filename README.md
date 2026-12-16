@@ -112,19 +112,19 @@
 1. **Generate Backend RSA key**
 
    ```
-   mkdir -p /your-path/Pristine-AIOPSv1.2/secrets/device_ssh_key
-   chmod 700 /your-path/Pristine-AIOPSv1.2/secrets/device_ssh_key
-   ssh-keygen -t rsa -b 2048 -f /your-path/Pristine-AIOPSv1.2/secrets/device_ssh_key/backend_rsa -C "pristine-aiops-backend"
-   printf '%s' 'MyPassword' | sudo tee /your-path/Pristine-AIOPSv1.2/secrets/device_ssh_key/passphrase >/dev/null
+   mkdir -p ./Pristine-AIOPSv1.2/secrets/device_ssh_key
+   chmod 700 ./Pristine-AIOPSv1.2/secrets/device_ssh_key
+   ssh-keygen -t rsa -b 2048 -f ./Pristine-AIOPSv1.2/secrets/device_ssh_key/backend_rsa -C "pristine-aiops-backend"
+   printf '%s' 'MyPassword' | sudo tee ./Pristine-AIOPSv1.2/secrets/device_ssh_key/passphrase >/dev/null
    
    ```
 
 1. **Generate Backend RSA key**
 
    ```
-   sudo mkdir -p /your-path/Pristine-AIOPSv1.2/data/redis
-   sudo chown -R 999:999 /your-path/Pristine-AIOPSv1.2/data/redis
-   sudo chmod -R u+rwX,g+rwX /your-path/Pristine-AIOPSv1.2/data/redis
+   sudo mkdir -p ./Pristine-AIOPSv1.2/data/redis
+   sudo chown -R 999:999 ./Pristine-AIOPSv1.2/data/redis
+   sudo chmod -R u+rwX,g+rwX ./Pristine-AIOPSv1.2/data/redis
    
    ```
 
