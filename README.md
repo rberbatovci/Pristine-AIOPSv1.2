@@ -1,5 +1,13 @@
 # 🌐 Pristine-AIOPS: Network Monitoring & Observability Platform
 
+## Screenshots
+
+### Dark Mode View
+![Dark mode table view](samples/Dark-Table.png)
+
+### Light Mode Devices View
+![Light mode devices view](samples/Light-Devices.png)
+
 **Pristine-AIOPS** is a full-stack network monitoring, automation, and deep-observability platform designed for hybrid infrastructures. It seamlessly bridges the gap between network hardware (**Cisco**, **Juniper**) and endpoints (**Windows PCs**), combining active discovery, configuration management, real-time telemetry, flow analysis, and stateful alerting into a single unified engine.
 
 ## ✨ Key Features
