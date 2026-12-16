@@ -100,7 +100,7 @@
 1. **Clone the repository:**
 
    ```
-   git clone https://github.com/yourusername/your-repo-name.git
+   git clone https://github.com/rberbatovci/Pristine-AIOPSv1.2.git
    cd your-repo-name
    
    ```
