@@ -108,10 +108,10 @@
 1. **Generate Backend RSA key**
 
    ```
-   mkdir -p /home/rberbato/Pristine-AIOPSv1.2/secrets/device_ssh_key
-   chmod 700 /home/rberbato/Pristine-AIOPSv1.2/secrets/device_ssh_key
-   ssh-keygen -t rsa -b 2048 -f /home/rberbato/Pristine-AIOPSv1.2/secrets/device_ssh_key/backend_rsa -C "pristine-aiops-backend"
-   printf '%s' 'Your-Password-here' > /home/rberbato/Pristine-AIOPSv1.2/secrets/device_ssh_key/passphrase
+   mkdir -p /Pristine-AIOPSv1.2/secrets/device_ssh_key
+   chmod 700 /Pristine-AIOPSv1.2/secrets/device_ssh_key
+   ssh-keygen -t rsa -b 2048 -f /Pristine-AIOPSv1.2/secrets/device_ssh_key/backend_rsa -C "pristine-aiops-backend"
+   printf '%s' 'Your-Password-here' > /Pristine-AIOPSv1.2/secrets/device_ssh_key/passphrase
    
    ```
 
