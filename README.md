@@ -111,7 +111,7 @@
    mkdir -p /Pristine-AIOPSv1.2/secrets/device_ssh_key
    chmod 700 /Pristine-AIOPSv1.2/secrets/device_ssh_key
    ssh-keygen -t rsa -b 2048 -f /Pristine-AIOPSv1.2/secrets/device_ssh_key/backend_rsa -C "pristine-aiops-backend"
-   printf '%s' 'MyPassword' | sudo tee /home/rberbato/Pristine-AIOPSv1.2/secrets/device_ssh_key/passphrase >/dev/null
+   printf '%s' 'MyPassword' | sudo tee /Pristine-AIOPSv1.2/secrets/device_ssh_key/passphrase >/dev/null
    
    ```
 
