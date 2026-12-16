@@ -93,7 +93,7 @@
 
 * **System Packages:** `nmap`, `ansible`
 
-* **Network Access:** Ensure firewall rules permit inbound traffic on your configured collector ports (e.g., UDP `514` for Syslog, UDP `162` for SNMP Traps, UDP `2055`/`6343` for NetFlow/sFlow, TCP `50051` for gRPC, and TCP `179` for BGP-LS).
+* **Network Access:** Ensure firewall rules permit inbound traffic on your configured collector ports (e.g., UDP `1160` for Syslog, UDP `1161` for SNMP Traps, UDP `1162` for NetFlow/sFlow, TCP `1163` for gRPC, and TCP `179` for BGP-LS).
 
 ### Installation
 
