@@ -1,3 +1,5 @@
+version: '3.8'
+
 networks:
   aiops:
     driver: bridge
@@ -12,7 +14,6 @@ services:
   ############################################
   traefik:
     image: traefik:v2.10
-    pull_policy: always
     container_name: traefik
     command:
       - "--api.dashboard=true"
@@ -45,7 +46,6 @@ services:
   ############################################
   backend:
     image: ghcr.io/rberbatovci/backend:latest
-    pull_policy: always
     expose:
       - "8000"
     networks:
@@ -93,7 +93,6 @@ services:
   frontend:
     container_name: react
     image: ghcr.io/rberbatovci/frontend:latest
-    pull_policy: always
     depends_on:
       - backend
       - keycloak
@@ -113,7 +112,6 @@ services:
   keycloak:
     container_name: keycloak
     image: ghcr.io/rberbatovci/keycloak:latest
-    pull_policy: always
     command:
       - start
       - --import-realm
@@ -141,7 +139,6 @@ services:
   postgresql:
     container_name: PostgreSQL
     image: ghcr.io/rberbatovci/postgresql:latest
-    pull_policy: always
     ports:
       - "5432:5432"
     env_file: .env
@@ -157,7 +154,6 @@ services:
 
   zookeeper:
     image: confluentinc/cp-zookeeper:7.6.0
-    pull_policy: always
     container_name: zookeeper
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
@@ -167,7 +163,6 @@ services:
 
   kafka:
     image: confluentinc/cp-kafka:7.6.0
-    pull_policy: always
     container_name: kafka
     depends_on:
       - zookeeper
@@ -199,7 +194,6 @@ services:
 ########################################################################################
   opensearch:
     image: opensearchproject/opensearch-dashboards:3.1.0
-    pull_policy: always
     container_name: opensearch-dashboards
     environment:
       OPENSEARCH_HOSTS: '["http://opensearch-node1:9200","http://opensearch-node2:9200","http://opensearch-node3:9200"]'
@@ -222,7 +216,6 @@ services:
 
   opensearch-node1:
     image: opensearchproject/opensearch:3.1.0
-    pull_policy: always
     container_name: opensearch-node1
     environment:
       - cluster.name=opensearch-cluster
@@ -252,7 +245,6 @@ services:
 
   opensearch-node2:
     image: opensearchproject/opensearch:3.1.0
-    pull_policy: always
     container_name: opensearch-node2
     environment:
       - cluster.name=opensearch-cluster
@@ -278,7 +270,6 @@ services:
 
   opensearch-node3:
     image: opensearchproject/opensearch:3.1.0
-    pull_policy: always
     container_name: opensearch-node3
     environment:
       - cluster.name=opensearch-cluster
@@ -305,7 +296,6 @@ services:
   redis:
     container_name: Redis
     image: redis:latest
-    pull_policy: always
     ports:
       - "6380:6379"
     command: >
@@ -329,7 +319,6 @@ services:
   websocket-bridge:
     container_name: WebsocketBridge
     image: ghcr.io/rberbatovci/websocket-bridge:latest
-    pull_policy: always
     env_file:
       - .env
     depends_on:
@@ -351,7 +340,6 @@ services:
   config-storage:
     container_name: ConfigStorage
     image: ghcr.io/rberbatovci/config-storage:latest
-    pull_policy: always
     networks:
       - aiops
     expose:
@@ -363,7 +351,6 @@ services:
   nmap-scanner:
     container_name: NmapScanner
     image: ghcr.io/rberbatovci/nmap-scanner:latest
-    pull_policy: always
     depends_on:
       kafka:
         condition: service_healthy
@@ -376,7 +363,6 @@ services:
   icmp-producer:
     container_name: ICMPProducer
     image: ghcr.io/rberbatovci/icmp-producer:latest
-    pull_policy: always
     env_file:
       - .env
     depends_on:
@@ -394,7 +380,6 @@ services:
   icmp-consumer:
     container_name: ICMPConsumer
     image: ghcr.io/rberbatovci/icmp-consumer:latest
-    pull_policy: always
     env_file:
       - .env
     depends_on:
@@ -410,7 +395,6 @@ services:
   syslog-producer:
     container_name: SyslogProducer
     image: ghcr.io/rberbatovci/syslog-producer:latest
-    pull_policy: always
     environment:
       SYSLOG_PORT: ${SYSLOG_PORT:-1160}
       KAFKA_BROKERS: kafka:9092
@@ -434,7 +418,6 @@ services:
   syslog-consumer:
     container_name: SyslogConsumer
     image: ghcr.io/rberbatovci/syslog-consumer:latest
-    pull_policy: always
     env_file:
       - .env
     depends_on:
@@ -451,7 +434,6 @@ services:
   syslog-signals:
     container_name: SyslogSignals
     image: ghcr.io/rberbatovci/syslog-signals:latest
-    pull_policy: always
     env_file:
       - .env
     depends_on:
@@ -472,7 +454,6 @@ services:
   trap-signals:
     container_name: TrapSignals
     image: ghcr.io/rberbatovci/traps-signals:latest
-    pull_policy: always
     env_file:
       - .env
     depends_on:
@@ -493,7 +474,6 @@ services:
   trap-producer:
     container_name: TrapProducer
     image: ghcr.io/rberbatovci/traps-producer:latest
-    pull_policy: always
     environment:
       SNMP_AUTH_PASS: ${SNMP_AUTH_PASS}
       SNMP_PRIV_PASS: ${SNMP_PRIV_PASS}
@@ -517,7 +497,6 @@ services:
   trap-consumer:
     container_name: TrapConsumer
     image: ghcr.io/rberbatovci/traps-consumer:latest
-    pull_policy: always
     env_file:
       - .env
     depends_on:
@@ -534,7 +513,6 @@ services:
   netflow-producer:
     container_name: NetflowProducer
     image: ghcr.io/rberbatovci/netflow-producer:latest
-    pull_policy: always
     ports:
       - "1162:1162/udp"
     env_file:
@@ -550,7 +528,6 @@ services:
   netflow-consumer:
     container_name: NetflowConsumer
     image: ghcr.io/rberbatovci/netflow-consumer:latest
-    pull_policy: always
     depends_on:
       kafka:
         condition: service_healthy
@@ -565,7 +542,6 @@ services:
   gobgp:
     container_name: GoBGP
     image: ghcr.io/rberbatovci/gobgp-server:latest
-    pull_policy: always
     network_mode: host
     env_file:
       - .env
@@ -580,7 +556,6 @@ services:
   topology-producer:
     container_name: TopologyProducer
     image: ghcr.io/rberbatovci/topology-producer:latest
-    pull_policy: always
     environment:
       - KAFKA_BROKER=kafka:9092
       - KAFKA_TOPIC=topology-topic
@@ -596,7 +571,6 @@ services:
   topology-consumer:
     container_name: TopologyConsumer
     image: ghcr.io/rberbatovci/topology-consumer:latest
-    pull_policy: always
     environment:
       KAFKA_BROKER: kafka:9092
       KAFKA_TOPIC: topology-topic
@@ -616,7 +590,6 @@ services:
   cisco-nxos-telemetry-collector:
     container_name: Cisco-NXOS-TelemetryCollector
     image: ghcr.io/rberbatovci/cisco-nxos-telemetry-collector:latest
-    pull_policy: always
     environment:
       - KAFKA_BROKER=kafka:9092
       - KAFKA_TOPIC=telemetry-topic
@@ -637,7 +610,6 @@ services:
   cisco-iosxe-telemetry-producer:
     container_name: Cisco-IOSXE-TelemetryProducer
     image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-producer:latest
-    pull_policy: always
     environment:
       - KAFKA_BROKER=kafka:9092
       - KAFKA_TOPIC=telemetry-topic
@@ -656,7 +628,6 @@ services:
   junos-telemetry-producer:
     container_name: Junos-TelemetryProducer
     image: ghcr.io/rberbatovci/junos-telemetry-producer:latest
-    pull_policy: always
     environment:
       - KAFKA_BROKER=kafka:9092
       - JUNOS_TELEMETRY_PORT=:1166
@@ -676,7 +647,6 @@ services:
   cisco-iosxe-cpu-util-stats:
     container_name: Cisco-IOSXE-CPUUtilStatistics
     image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-cpu-util-stats:latest
-    pull_policy: always
     depends_on:
       kafka:
         condition: service_healthy
@@ -693,7 +663,6 @@ services:
   cisco-iosxe-memory-statistics:
     container_name: Cisco-IOSXE-MemoryStatistics
     image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-memory-stats:latest
-    pull_policy: always
     depends_on:
       kafka:
         condition: service_healthy
@@ -708,7 +677,6 @@ services:
   cisco-iosxe-interface-oper-status:
     container_name: Cisco-IOSXE-InterfaceOperStatus
     image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-interface-oper-status:latest
-    pull_policy: always
     depends_on:
       kafka:
         condition: service_healthy
@@ -723,7 +691,6 @@ services:
   cisco-iosxe-interface-statistics:
     container_name: Cisco-IOSXE-InterfaceStatistics
     image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-interface-stats:latest
-    pull_policy: always
     depends_on:
       kafka:
         condition: service_healthy
@@ -738,7 +705,6 @@ services:
   cisco-iosxe-ip-arp-table:
     container_name: Cisco-IOSXE-IPARPTable
     image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-ip-arp-table:latest
-    pull_policy: always
     depends_on:
       kafka:
         condition: service_healthy
@@ -753,7 +719,6 @@ services:
   cisco-iosxe-ip-route-table:
     container_name: Cisco-IOSXE-IPRouteTable
     image: ghcr.io/rberbatovci/cisco-iosxe-telemetry-ip-route-table:latest
-    pull_policy: always
     depends_on:
       kafka:
         condition: service_healthy
@@ -768,7 +733,6 @@ services:
   windows-sysmon-producer:
     container_name: Windows-Sysmon-Producer
     image: ghcr.io/rberbatovci/windows-sysmon-producer:latest
-    pull_policy: always
     depends_on:
       kafka:
         condition: service_healthy
@@ -795,7 +759,6 @@ services:
   sysmon-network-consumer:
     container_name: Sysmon-Network-Consumer
     image: ghcr.io/rberbatovci/windows-sysmon-consumer:latest
-    pull_policy: always
     depends_on:
       kafka:
         condition: service_healthy
