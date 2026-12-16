@@ -101,40 +101,11 @@
 
    ```
    git clone https://github.com/rberbatovci/Pristine-AIOPSv1.2.git
-   cd your-repo-name
+   cd Pristine-AIOPSv1.2
+   docker compose up -d
    
    ```
 
-2. **Create and activate a virtual environment:**
-
-   ```
-   python3 -m venv venv
-   source venv/bin/activate
-   
-   ```
-
-3. **Install dependencies:**
-
-   ```
-   pip install -r requirements.txt
-   
-   ```
-
-4. **Configure the application:**
-   Copy the example configuration file and update it with your network subnets, collector ports, and device credentials:
-
-   ```
-   cp config.example.yaml config.yaml
-   nano config.yaml
-   
-   ```
-
-5. **Run the platform:**
-
-   ```
-   python main.py
-   
-   ```
 
 ## 📖 Usage Examples
 
