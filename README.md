@@ -118,10 +118,9 @@
 1. **Generate Backend RSA key**
 
    ```
-   sed -i '308s|./data:/data|./data/redis:/data|' docker-compose.yml
-   sudo mkdir -p /data/redis
-   sudo chown -R 999:999 /data/redis
-   sudo chmod 775 /data/redis
+   sudo mkdir -p /your-path/Pristine-AIOPSv1.2/data/redis
+   sudo chown -R 999:999 /your-path/Pristine-AIOPSv1.2/data/redis
+   sudo chmod -R u+rwX,g+rwX /your-path/Pristine-AIOPSv1.2/data/redis
    
    ```
 
